@@ -576,10 +576,13 @@ or 1\% of our desired overall mutation rate of $3 \times 10^{-8}$,
 so we would add the remaining neutral mutations after the fact (as we do below here as well).
 To approximate this result using \msprime, we must first
 use the function \verb|msprime.sim_mutations|
-with the \verb|SLiMMutationModel| to generate some mutations on the existing tree sequence:
+with the \verb|SLiMv6MutationModel| to generate some mutations on the existing tree sequence:
 \begin{minted}[fontsize=\small, linenos, bgcolor=gray!10]{python}
-mut_model = msprime.SLiMMutationModel(type=2)
-mts = msprime.sim_mutations(ats, rate=3e-10, model=mut_model)
+mut_model = msprime.SLiMv6MutationModel()
+mts = pyslim.add_mutation_metadata(
+    msprime.sim_mutations(ats, rate=3e-10, model=mut_model),
+    mutation_type=2,
+)
 \end{minted}
 The \verb|type=2| argument denotes that the mutations will be of type \verb|m2| in \slim, which will also
 need to be explicitly initialized in the forward-in-time phase of the simulation (as in the \slim code above).
@@ -617,9 +620,9 @@ So, if a mutation occurs at a site where a mutation already exists,
 the most recent mutation will replace the older one.
 This differs from \slim, which, by default, allows recurrent mutations at the same genomic
 position to `stack' on top of each other.
-So, the \verb|SLiMMutationModel| encodes this ``stacking'' information within the \tskit mutation object.
+So, the \verb|SLiMv6MutationModel| encodes this ``stacking'' information within the \tskit mutation object.
 Consider the following example of a `double hit' mutation
-that could have been produced by the code above, produced by \verb|print(sts.mutation(295))|
+that could have been produced by the code above, produced by \verb|print(sts.mutation(622))|
 (it is the $622^\text{th}$ mutation in \verb|sts|):
 % Mutation(id=622, site=621, node=5607, derived_state='621,622', parent=621,
 % metadata={'mutation_list': [{'mutation_type': 2, 'selection_coeff':
